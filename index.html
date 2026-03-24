@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Cuestionario de Fotosíntesis</title>
+<title>Examen de Fotosíntesis</title>
 
 <style>
 body { font-family: Arial; padding: 20px; background: #f4f4f4; }
@@ -17,10 +17,16 @@ body { font-family: Arial; padding: 20px; background: #f4f4f4; }
 .correcta { background-color: #c8f7c5; }
 .incorrecta { background-color: #f7c5c5; }
 
+#timer {
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+    margin-bottom: 20px;
+}
+
 button {
     padding: 10px 20px;
     font-size: 16px;
-    margin-top: 20px;
 }
 
 #resultado {
@@ -33,11 +39,12 @@ button {
 </head>
 <body>
 
-<h1>Cuestionario de Fotosíntesis</h1>
+<h1>Examen de Fotosíntesis</h1>
+
+<div id="timer">Tiempo: 21:40</div>
 
 <form id="quiz">
 
-<!-- PREGUNTAS -->
 <script>
 const preguntas = [
 "1. La fotosíntesis es un proceso mediante el cual:",
@@ -85,7 +92,6 @@ const opciones = [
 ["A) Produce CO₂","B) Genera oxígeno y alimento","C) Elimina ATP","D) No influye en la vida"]
 ];
 
-// RESPUESTAS CORRECTAS (índice: 0=A, 1=B, 2=C, 3=D)
 const correctas = [2,2,2,2,1,1,1,2,1,2,2,1,2,2,1,1,1,2,1,1];
 
 for (let i = 0; i < preguntas.length; i++) {
@@ -105,14 +111,34 @@ for (let i = 0; i < preguntas.length; i++) {
 }
 </script>
 
-<button type="button" onclick="calcular()">Calcular resultado</button>
+<button type="button" onclick="calcular()">Enviar examen</button>
 
 </form>
 
 <div id="resultado"></div>
 
 <script>
+let tiempo = 1300; // 21 min 40 s
+
+let intervalo = setInterval(() => {
+    let min = Math.floor(tiempo / 60);
+    let seg = tiempo % 60;
+
+    document.getElementById("timer").innerHTML =
+        "Tiempo: " + String(min).padStart(2, '0') + ":" + String(seg).padStart(2, '0');
+
+    tiempo--;
+
+    if (tiempo < 0) {
+        clearInterval(intervalo);
+        alert("⏰ Tiempo terminado. Se enviará automáticamente.");
+        calcular();
+    }
+}, 1000);
+
 function calcular() {
+    clearInterval(intervalo);
+
     let total = 0;
 
     for (let i = 0; i < correctas.length; i++) {
@@ -120,8 +146,11 @@ function calcular() {
         let contenedor = document.getElementById("p" + i);
         contenedor.classList.remove("correcta", "incorrecta");
 
+        let contestada = false;
+
         for (let r of radios) {
             if (r.checked) {
+                contestada = true;
                 if (parseInt(r.value) === correctas[i]) {
                     total++;
                     contenedor.classList.add("correcta");
@@ -129,6 +158,10 @@ function calcular() {
                     contenedor.classList.add("incorrecta");
                 }
             }
+        }
+
+        if (!contestada) {
+            contenedor.classList.add("incorrecta");
         }
     }
 
