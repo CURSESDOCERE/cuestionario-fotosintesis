@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuestionario de Fotosíntesis</title>
+
+<style>
+body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+
+.pregunta {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+.correcta { background-color: #c8f7c5; }
+.incorrecta { background-color: #f7c5c5; }
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+#resultado {
+    font-size: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Cuestionario de Fotosíntesis</h1>
+
+<form id="quiz">
+
+<!-- PREGUNTAS -->
+<script>
+const preguntas = [
+"1. La fotosíntesis es un proceso mediante el cual:",
+"2. ¿En qué organelo ocurre la fotosíntesis?",
+"3. ¿Qué molécula capta la energía luminosa?",
+"4. ¿Cuál es la fórmula de la glucosa?",
+"5. ¿Qué gas se utiliza en la fotosíntesis?",
+"6. ¿Qué gas se libera durante la fotosíntesis?",
+"7. ¿Cuál es el producto principal de la fotosíntesis?",
+"8. La fase luminosa ocurre en:",
+"9. El ciclo de Calvin ocurre en:",
+"10. En la fase luminosa se produce:",
+"11. ¿Qué molécula se rompe durante la fase luminosa?",
+"12. La ruptura del agua produce:",
+"13. La fotosíntesis es un proceso:",
+"14. ¿Qué tipo de energía se utiliza en la fotosíntesis?",
+"15. El ATP producido en la fase luminosa se utiliza en:",
+"16. El NADPH funciona como:",
+"17. La fotosíntesis ocurre en organismos:",
+"18. ¿Cuál relación es correcta?",
+"19. ¿Qué proceso produce glucosa?",
+"20. La importancia de la fotosíntesis radica en que:"
+];
+
+const opciones = [
+["A) Se degrada glucosa","B) Se produce energía sin luz","C) Se transforma energía luminosa en química","D) Se produce ATP únicamente"],
+["A) Mitocondria","B) Núcleo","C) Cloroplasto","D) Ribosoma"],
+["A) ATP","B) Glucosa","C) Clorofila","D) ADN"],
+["A) CO₂","B) H₂O","C) C₆H₁₂O₆","D) O₂"],
+["A) O₂","B) CO₂","C) N₂","D) H₂"],
+["A) CO₂","B) O₂","C) H₂","D) N₂"],
+["A) ATP","B) Glucosa","C) CO₂","D) NADH"],
+["A) Estroma","B) Núcleo","C) Tilacoides","D) Citoplasma"],
+["A) Tilacoides","B) Estroma","C) Mitocondria","D) Núcleo"],
+["A) Glucosa","B) CO₂","C) ATP y NADPH","D) ADN"],
+["A) CO₂","B) ATP","C) H₂O","D) Glucosa"],
+["A) CO₂","B) O₂","C) Glucosa","D) ATP"],
+["A) Catabólico","B) Exergónico","C) Anabólico","D) Degradativo"],
+["A) Química","B) Mecánica","C) Luminosa","D) Térmica"],
+["A) Respiración","B) Ciclo de Calvin","C) Núcleo","D) Membrana"],
+["A) Fuente de oxígeno","B) Transportador de electrones","C) Enzima","D) Lípido"],
+["A) Heterótrofos","B) Autótrofos","C) Carnívoros","D) Omnívoros"],
+["A) CO₂ → producto","B) O₂ → reactivo","C) Glucosa → producto","D) Luz → producto"],
+["A) Respiración","B) Fotosíntesis","C) Glucólisis","D) Krebs"],
+["A) Produce CO₂","B) Genera oxígeno y alimento","C) Elimina ATP","D) No influye en la vida"]
+];
+
+// RESPUESTAS CORRECTAS (índice: 0=A, 1=B, 2=C, 3=D)
+const correctas = [2,2,2,2,1,1,1,2,1,2,2,1,2,2,1,1,1,2,1,1];
+
+for (let i = 0; i < preguntas.length; i++) {
+    document.write(`<div class="pregunta" id="p${i}">`);
+    document.write(`<p>${preguntas[i]}</p>`);
+
+    for (let j = 0; j < 4; j++) {
+        document.write(`
+            <label>
+            <input type="radio" name="q${i}" value="${j}">
+            ${opciones[i][j]}
+            </label><br>
+        `);
+    }
+
+    document.write(`</div>`);
+}
+</script>
+
+<button type="button" onclick="calcular()">Calcular resultado</button>
+
+</form>
+
+<div id="resultado"></div>
+
+<script>
+function calcular() {
+    let total = 0;
+
+    for (let i = 0; i < correctas.length; i++) {
+        let radios = document.getElementsByName("q" + i);
+        let contenedor = document.getElementById("p" + i);
+        contenedor.classList.remove("correcta", "incorrecta");
+
+        for (let r of radios) {
+            if (r.checked) {
+                if (parseInt(r.value) === correctas[i]) {
+                    total++;
+                    contenedor.classList.add("correcta");
+                } else {
+                    contenedor.classList.add("incorrecta");
+                }
+            }
+        }
+    }
+
+    let porcentaje = ((total / correctas.length) * 100).toFixed(0);
+
+    document.getElementById("resultado").innerHTML =
+        `Puntaje: ${total} / ${correctas.length} <br> Calificación: ${porcentaje}%`;
+}
+</script>
+
+</body>
+</html>
